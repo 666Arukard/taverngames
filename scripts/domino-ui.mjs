@@ -16,18 +16,27 @@ export class DominoUI extends MauUI{
  }
  drawTable(){const root=this.windows.get('table')?.root;if(!root)return;root.replaceChildren();const c=node('div',undefined,'schocken-content'),s=this.getState();root.append(c);c.append(node('h2',f('Kartendomino · Beta','Card Dominoes · Beta')));if(!s)return;const active=s.order[s.turn],actor=this.cardActor(s),can=s.phase==='playing'&&!s.paused&&actor===active&&(actor===game.user.id||game.user.isGM&&s.npcs[actor]&&s.npcManual[actor]),legal=new Set(dominoLegal(s,actor));
   const sortHand=game.settings.get('taverngames','dominoSortHand');
+  const sortBySuit=game.settings.get('taverngames','dominoSortBySuit')===true;
   const ranks=dominoRanks(s);
   const handCards=s.hands[actor]??[];
-  const displayedCards=sortHand?handCards.slice().sort((a,b)=>ranks.indexOf(s.cards[a]?.rank)-ranks.indexOf(s.cards[b]?.rank)):handCards;
+  const displayedCards=sortHand||sortBySuit?handCards.slice().sort((a,b)=>{
+    const suitOrder=sortBySuit?SUITS.indexOf(s.cards[a]?.suit)-SUITS.indexOf(s.cards[b]?.suit):0;
+    return suitOrder||(sortHand?ranks.indexOf(s.cards[a]?.rank)-ranks.indexOf(s.cards[b]?.rank):0);
+  }):handCards;
   if(s.phase==='lobby'){const joined=s.players.includes(game.user.id);control(c,joined?f('Lobby verlassen','Leave lobby'):f('Beitreten','Join'),()=>this.request(joined?'leave':'join'),s.paused||!joined&&s.players.length>=8);}
   if(['playing','finished'].includes(s.phase)){const notice=node('section',s.phase==='playing'?this.name(active)+f(' ist am Zug',' is taking a turn'):s.bankWins?f('Zwei Passumläufe – Topf an die Tavernenbank','Two passing cycles – pot to tavern bank'):s.winners.map(id=>this.name(id)).join(', ')+f(' gewinnt',' wins'),'taverngames-game-notice');notice.setAttribute('role','status');c.append(notice);
    const table=node('div',undefined,'taverngames-card-table taverngames-domino-table');for(const suit of SUITS){const row=node('section',undefined,'taverngames-domino-row');row.dataset.dominoSuit=suit;const seven=Object.values(s.cards).find(card=>card.suit===suit&&card.rank==='7');row.append(node('h3',seven?.name??suit));const cards=node('div',undefined,'taverngames-domino-layout');for(const rank of ranks){const card=s.discard.map(id=>s.cards[id]).find(card=>card.suit===suit&&card.rank===rank),slot=node('div',undefined,'taverngames-domino-slot');slot.dataset.dominoRank=rank;if(card)this.card(slot,card);else slot.append(node('span',rank==='7'?'7':rank==='ace'?'A':rank==='king'?'K':rank==='queen'?f('D','Q'):rank==='jack'?f('B','J'):rank));cards.append(slot);}row.append(cards);table.append(row);}table.append(node('p',f('Aufeinanderfolgende Pässe: ','Consecutive passes: ')+s.consecutivePasses+'/'+(s.players.length*2)));if(handCards.some(Boolean)){
-     const label=node('label',undefined,'schocken-choice'),toggle=node('input');
-     toggle.type='checkbox';
-     toggle.checked=sortHand===true;
-     toggle.onchange=()=>game.settings.set('taverngames','dominoSortHand',toggle.checked);
-     label.append(toggle,document.createTextNode(f('Handkarten nach Wert sortieren','Sort hand by rank')));
-     table.append(label);
+     for(const [key,checked,de,en] of [
+       ['dominoSortHand',sortHand,'Handkarten nach Wert sortieren','Sort hand by rank'],
+       ['dominoSortBySuit',sortBySuit,'Handkarten nach Farbe sortieren','Sort hand by suit']
+     ]){
+       const label=node('label',undefined,'schocken-choice'),toggle=node('input');
+       toggle.type='checkbox';
+       toggle.checked=checked===true;
+       toggle.onchange=()=>game.settings.set('taverngames',key,toggle.checked);
+       label.append(toggle,document.createTextNode(f(de,en)));
+       table.append(label);
+     }
    }
    if(can){
      const mustPlay=!s.voluntaryPass&&legal.size>0;

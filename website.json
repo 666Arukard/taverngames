@@ -2,13 +2,14 @@
   "schemaVersion": 1,
   "blocks": {
     "patchnotes": {
-      "title": "Patchnotes Version 6.2.3",
+      "title": "Patchnotes Version 6.2.4",
       "paragraphs": [
-        "TavernGames ist nach Daniels erfolgreichem Praxistest für Foundry 14.371 verifiziert. Die Testumgebung verwendet D&D-5e 6.1.2. Die Aalstechen-Aktionsleiste liegt oberhalb der Foundry-Toolbar und passt ihre Position bei veränderter Toolbarhöhe an."
+        "Aalstechen bietet der Spielleitung „Nächste Partie vorbereiten“ auch in der unteren Aktionsleiste. Kartendomino erhält eine persönliche Farbsortierung, die sich mit der Wertsortierung kombinieren lässt. Handkarten bleiben gegen Ende der Partie kompakt und vollständig erreichbar, während der Ablagebereich bedienbar bleibt."
       ],
       "items": [
-        "Foundry VTT 14.371 nach erfolgreichem Praxistest als verifiziert eingetragen.",
-        "Aalstechen-Aktionsleiste oberhalb der Foundry-Toolbar mit Anpassung an deren Höhe."
+        "Nächste Partie vorbereiten für die SL auch unten bei Aalstechen.",
+        "Kartendomino-Handkarten nach Farbe und Wert einzeln oder kombiniert sortieren.",
+        "Kompakte Handkarten auch bei wenigen verbleibenden Karten mit erreichbar bleibendem Ablagebereich."
       ]
     },
     "games": {
@@ -198,7 +199,7 @@
       ]
     },
     "functions": {
-      "title": "aktuelle Funktionen (51)",
+      "title": "aktuelle Funktionen (52)",
       "paragraphs": [
         "Bereits umgesetzte Kernfunktionen. Verfügbarkeit und erlaubte Aktionen richten sich nach Spielregeln, Teilnahme und SL-Freigabe."
       ],
@@ -253,7 +254,8 @@
             "Anklickbare Handkarten",
             "Scrollbare Kartenleiste",
             "Kartenordner und automatische Bereinigung temporärer Spielobjekte",
-            "Wählbare Kartenteilmengen und Paargruppen"
+            "Wählbare Kartenteilmengen und Paargruppen",
+            "Persönliche Handkartensortierung nach Farbe und Wert"
           ]
         },
         {
@@ -355,7 +357,7 @@
             "Mahjong (Beta): Dracima-Mahjong-Deck in die Welt importieren. In der Moderation Deck, Bildstil und Einsteigerregeln oder japanisches Riichi wählen. Vier Plätze mit Spielern und NSCs besetzen.",
             "Mahjong-Solitaire: Ein importiertes Dracima-Deck mit 144 Steinen wählen und ein Rätsel starten. Freie Paare anklicken. Überdeckte oder seitlich blockierte Steine sind gesperrt. In der Reiteransicht findest du Deckauswahl und „Neues Rätsel“ links. Das Brett erscheint auf der Foundry-Spielfläche. Klassischen Stapel, Pyramide oder Turm wählen und ein neues Rätsel starten.",
             "Doppelkopf (Beta): französisches oder Dracima-Deck wählen und vier Plätze besetzen. Die erste Beta umfasst Normalspiel, Hochzeit und stille Hochzeit.",
-            "Kartendomino (Beta): Handkarten nach Wert sortieren persönlich ein- oder ausschalten. Ass steht bei Ass niedrig vorne, sonst hinten. Ausschalten stellt die ursprüngliche Reihenfolge wieder her."
+            "Kartendomino (Beta): persönliche Handkartensortierung nach Farbe und nach Wert einzeln oder kombiniert einschalten. Zusammen werden Karten nach Farbe gruppiert und darin aufsteigend sortiert. Ass steht bei Ass niedrig vorne, sonst hinten. Beide Optionen ausschalten stellt die ursprüngliche Reihenfolge wieder her."
           ]
         }
       ]
@@ -944,5 +946,5 @@
       "paragraphs": []
     }
   },
-  "version": "6.2.3"
+  "version": "6.2.4"
 }

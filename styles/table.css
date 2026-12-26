@@ -670,3 +670,27 @@
 .taverngames-aal-actions label,
 .taverngames-aal-actions input { pointer-events: auto; }
 .taverngames-aal-actions label { color: #ffe8b0; background: #30251e; padding: 4px 8px; border-radius: 6px; }
+
+#taverngames-domino-stage > .taverngames-card-stage-hand {
+  flex: 0 0 auto;
+  width: 100%;
+  max-height: none;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#taverngames-domino-stage .taverngames-card-stage-hand .taverngames-card-hand {
+  min-width: 0;
+  padding: 8px 3px 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+#taverngames-domino-stage .taverngames-card-stage-hand .taverngames-card {
+  flex: 0 0 min(96px, 12dvh);
+  width: min(96px, 12dvh);
+  height: auto;
+  aspect-ratio: 2 / 3;
+}
+#taverngames-domino-stage > .taverngames-card-stage-shared {
+  flex-shrink: 1;
+  max-height: calc(100% - 18dvh - 68px);
+}

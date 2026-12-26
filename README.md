@@ -1,3 +1,9 @@
+# TavernGames 6.2.4
+
+Aalstechen bietet der Spielleitung „Nächste Partie vorbereiten“ auch in der unteren Aktionsleiste. Kartendomino erhält eine persönliche Farbsortierung, die sich mit der Wertsortierung kombinieren lässt. Handkarten bleiben gegen Ende der Partie kompakt und vollständig erreichbar, während der Ablagebereich bedienbar bleibt.
+
+[Testanleitung](docs/release-6.2.4.md)
+
 # TavernGames 6.2.3
 
 TavernGames ist nach Daniels erfolgreichem Praxistest für Foundry 14.371 verifiziert. Die Testumgebung verwendet D&D-5e 6.1.2. Die Aalstechen-Aktionsleiste liegt oberhalb der Foundry-Toolbar und passt ihre Position bei veränderter Toolbarhöhe an.

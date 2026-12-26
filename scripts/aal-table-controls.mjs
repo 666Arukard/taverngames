@@ -1,7 +1,8 @@
 import {f} from './farkle-text.mjs';
 
 export function aalControlOwner(state,user) {
-  if (!state || !['rolling','betting','roundEnd'].includes(state.phase)) return null;
+  if (!state || !['rolling','betting','roundEnd','finished','aborted'].includes(state.phase)) return null;
+  if (['finished','aborted'].includes(state.phase)) return user.isGM?user.id:null;
   const eligible=id=>state.players.includes(id)&&!state.folded.includes(id)&&!Object.hasOwn(state.eliminatedAt,id);
   if (state.phase==='roundEnd') return user.isGM||eligible(user.id)?user.id:null;
   if (state.phase==='betting') {
@@ -24,9 +25,9 @@ export function installAalTableControls({game,view,getState}) {
       return;
     }
     const findRow=()=>[...entry.root.querySelectorAll('[data-aal-player]')].find(row=>row.dataset.aalPlayer===owner);
-    const source=state.phase==='roundEnd'?entry.root:findRow();
+    const source=['roundEnd','finished','aborted'].includes(state.phase)?entry.root:findRow();
     const buttons=[...(source?.querySelectorAll('button')??[])].filter(button=>
-      state.phase!=='roundEnd'||button.textContent===f('Nächste Würfelrunde','Next dice round'));
+      !['roundEnd','finished','aborted'].includes(state.phase)||button.textContent===(state.phase==='roundEnd'?f('Nächste Würfelrunde','Next dice round'):f('Nächste Partie vorbereiten','Prepare next game')));
     const next=JSON.stringify([state.gameId,state.phase,state.revision,owner,state.paused,state.animationActors,
       buttons.map(button=>[button.textContent,button.disabled])]);
     root??=document.createElement('nav');
@@ -63,7 +64,7 @@ export function installAalTableControls({game,view,getState}) {
       copy.onclick=()=>{
         const fresh=getState('aalstechen');
         if (view.selected!==kind||fresh?.gameId!==state.gameId||fresh.paused||aalControlOwner(fresh,g.user)!==owner) return;
-        const current=fresh.phase==='roundEnd'?entry.root:findRow();
+        const current=['roundEnd','finished','aborted'].includes(fresh.phase)?entry.root:findRow();
         const live=[...(current?.querySelectorAll('button')??[])].find(item=>item.textContent===label);
         if (!live||live.disabled) return;
         if (amount&&label===f('Erhöhen','Raise')) {
